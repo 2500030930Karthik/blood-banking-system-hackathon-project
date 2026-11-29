@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | LifeLine Blood Bank</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+        <nav class="nav">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">🩸</span>
+
+                <span>
+                    LifeLine
+                    <small style="display:block; font:700 9px 'DM Sans'; letter-spacing:1.5px; color:#7a8495">
+                        BLOOD BANK
+                    </small>
+                </span>
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html">Dashboard</a>
+                <a href="donor.html">Donors</a>
+                <a href="Receiver.html">Blood Request</a>
+                <a href="emergency-finder.html">Emergency Finder</a>
+                <a href="inventory.html">Inventory</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Login Section -->
+        <div class="login-wrap">
+
+            <section class="panel">
+
+                <div class="eyebrow" style="color:#c51f3a">
+                    Welcome to LifeLine
+                </div>
+
+                <h1 style="font:800 29px Manrope; margin:8px 0 4px">
+                    Blood Bank Portal
+                </h1>
+
+                <p class="muted" style="margin:0 0 22px">
+                    Choose your role and enter the demo portal.
+                </p>
+
+
+                <!-- Login Form -->
+                <form id="loginForm" class="form-grid">
+
+                    <!-- Select User Role -->
+                   <!-- Select User Role -->
+<div class="field full">
+
+    <label for="role">
+        Login as
+    </label>
+
+    <select id="role">
+
+        <option value="user">Normal User</option>
+
+        <option value="admin">Admin</option>
+
+    </select>
+
+</div>
+
+
+                    <!-- Username -->
+                    <div class="field full">
+
+                        <label for="username">
+                            Name / username
+                        </label>
+
+                        <input
+                            id="username"
+                            required
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="field full">
+
+                        <label for="password">
+                            Demo password
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            required
+                            placeholder="Enter any demo password"
+                        >
+
+                    </div>
+
+
+                    <!-- CAPTCHA Security Check -->
+                    <div class="field full">
+
+                        <label>
+                            Security check
+                        </label>
+
+                        <div>
+
+                            <span class="captcha" id="captcha"></span>
+
+                            <button
+                                class="btn outline"
+                                type="button"
+                                id="refresh"
+                            >
+                                ↻ Refresh
+                            </button>
+
+                        </div>
+
+
+                        <input
+                            id="captchaInput"
+                            required
+                            placeholder="Type the code shown above"
+                        >
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+
+                        <button class="btn full">
+                            Continue to dashboard →
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- Demo Login Notice -->
+                <div class="notice">
+
+                    Demo login only: credentials are not authenticated
+                    by a server. Do not enter a real password.
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        © 2026 LifeLine Blood Bank · Frontend hackathon prototype ·
+        Demo data is stored in this browser only
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Store the generated CAPTCHA code
+        let code = '';
+
+
+        // Generate a new CAPTCHA
+        function makeCode() {
+
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+            code = Array.from(
+                { length: 5 },
+
+                () => chars[
+                    Math.floor(Math.random() * chars.length)
+                ]
+
+            ).join('');
+
+
+            // Display the CAPTCHA
+            document.getElementById('captcha').textContent = code;
+
+
+            // Clear the previous CAPTCHA input
+            document.getElementById('captchaInput').value = '';
+
+        }
+
+
+        // Refresh CAPTCHA button
+        document.getElementById('refresh').onclick = makeCode;
+
+
+        // Generate CAPTCHA when the page loads
+        makeCode();
+
+
+        // Handle Login Form Submission
+        document.getElementById('loginForm').addEventListener(
+            'submit',
+
+            e => {
+
+                e.preventDefault();
+
+
+                // Check CAPTCHA entered by the user
+                if (
+                    document.getElementById('captchaInput')
+                        .value
+                        .trim()
+                        .toUpperCase() !== code
+                ) {
+
+                    alert('Incorrect CAPTCHA. Please try again.');
+
+                    makeCode();
+
+                    return;
+
+                }
+
+
+                // Save demo login session
+                localStorage.setItem(
+
+                    'demoSession',
+
+                    JSON.stringify({
+
+                        username: document.getElementById('username')
+                            .value
+                            .trim(),
+
+                        role: document.getElementById('role').value
+
+                    })
+
+                );
+
+
+                // Redirect to dashboard
+                location.href = 'index.html';
+
+            }
+
+        );
+
+    </script>
+
+</body>
+</html>

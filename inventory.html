@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blood Inventory | LifeLine Blood Bank</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+        <nav class="nav">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">🩸</span>
+
+                <span>
+                    LifeLine
+                    <small style="display:block; font:700 9px 'DM Sans'; letter-spacing:1.5px; color:#7a8495">
+                        BLOOD BANK
+                    </small>
+                </span>
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html">Dashboard</a>
+                <a href="donor.html">Donors</a>
+                <a href="Receiver.html">Blood Request</a>
+                <a href="emergency-finder.html">Emergency Finder</a>
+                <a href="inventory.html">Inventory</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    Stock overview
+                </div>
+
+                <h1>Blood inventory</h1>
+
+                <p>
+                    View the current demo unit count for each blood group,
+                    saved in this browser.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">📦</div>
+
+        </section>
+
+
+        <!-- Inventory Heading -->
+        <div class="section-head">
+
+            <div>
+                <h2>Available units</h2>
+
+                <p>
+                    Refresh to read the latest local values
+                </p>
+            </div>
+
+            <button class="btn outline" id="refresh">
+                ↻ Refresh inventory
+            </button>
+
+        </div>
+
+
+        <!-- Inventory Table -->
+        <section class="panel">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Blood group</th>
+                            <th>Available units</th>
+                            <th>Stock status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rows">
+                        <!-- Inventory rows are generated using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Information Notice -->
+            <div class="notice">
+
+                These are demonstration counts, not verified real-world
+                blood stock. Donor registration adds a demo unit;
+                real inventory requires verified donation records.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        © 2026 LifeLine Blood Bank · Frontend hackathon prototype ·
+        Demo data is stored in this browser only
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Blood groups and their LocalStorage keys
+        const groups = [
+
+            ['A+', 'Apositive'],
+            ['A−', 'Anegative'],
+
+            ['B+', 'Bpositive'],
+            ['B−', 'Bnegative'],
+
+            ['AB+', 'ABpositive'],
+            ['AB−', 'ABnegative'],
+
+            ['O+', 'Opositive'],
+            ['O−', 'Onegative']
+
+        ];
+
+
+        // Load and display inventory
+        function load() {
+
+            document.getElementById('rows').innerHTML =
+
+                groups.map(([label, key]) => {
+
+                    // Get available units from LocalStorage
+                    const n = Math.max(
+                        0,
+                        Number(localStorage.getItem(key) || 0)
+                    );
+
+
+                    // Determine stock status
+                    const status =
+
+                        n === 0
+                            ? 'Out of stock'
+
+                            : n < 3
+                                ? 'Low stock'
+
+                                : 'Available';
+
+
+                    // Determine status styling
+                    const cls =
+
+                        n === 0
+                            ? 'danger'
+
+                            : n < 3
+                                ? ''
+
+                                : 'success';
+
+
+                    // Generate inventory table row
+                    return `
+
+                        <tr>
+
+                            <td>
+                                <span class="blood-badge">
+                                    ${label}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <strong>${n}</strong>
+                            </td>
+
+
+                            <td>
+                                <span class="pill ${cls}">
+                                    ${status}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }).join('');
+
+        }
+
+
+        // Refresh button
+        document.getElementById('refresh').onclick = load;
+
+
+        // Reload inventory when returning to this page
+        window.addEventListener('pageshow', load);
+
+
+        // Load inventory when the page opens
+        load();
+
+    </script>
+
+</body>
+</html>

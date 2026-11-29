@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | LifeLine Blood Bank</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+        <nav class="nav">
+
+            <a class="brand" href="index.html">
+
+                <span class="brand-mark">🩸</span>
+
+                <span>
+                    LifeLine
+                    <small style="display:block; font:700 9px 'DM Sans'; letter-spacing:1.5px; color:#7a8495">
+                        BLOOD BANK
+                    </small>
+                </span>
+
+            </a>
+
+
+            <div class="navlinks">
+
+                <a href="index.html">Dashboard</a>
+
+                <a href="donor.html">Donors</a>
+
+                <a href="Receiver.html">Blood Request</a>
+
+                <a href="emergency-finder.html">Emergency Finder</a>
+
+                <a href="inventory.html">Inventory</a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    Donate blood · Save lives
+                </div>
+
+                <h1>
+                    Every drop counts.
+                    <br>
+                    Every donor matters.
+                </h1>
+
+                <p>
+                    A simple blood bank portal to register donors,
+                    track demo inventory and find potential donors
+                    during emergencies.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a class="btn light" href="emergency-finder.html">
+                        🚨 Find blood now
+                    </a>
+
+                    <a class="btn outline" href="donor.html">
+                        ＋ Register as donor
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-icon">
+                ♥
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Statistics Heading -->
+        <div class="section-head">
+
+            <div>
+
+                <h2>At a glance</h2>
+
+                <p>
+                    Live totals from this browser's saved demo records
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Statistics Cards -->
+        <div class="grid">
+
+            <!-- Registered Donors -->
+            <div class="card stat-card">
+
+                <div class="stat-icon">👥</div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Registered donors
+                    </div>
+
+                    <div class="stat" id="donorCount">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Blood Units -->
+            <div class="card stat-card">
+
+                <div class="stat-icon">🩸</div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Blood units in demo stock
+                    </div>
+
+                    <div class="stat" id="unitCount">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Emergency Requests -->
+            <div class="card stat-card">
+
+                <div class="stat-icon">🚨</div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Emergency requests
+                    </div>
+
+                    <div class="stat" id="emergencyCount">
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Actions Heading -->
+        <div class="section-head">
+
+            <div>
+
+                <h2>Quick actions</h2>
+
+                <p>
+                    Choose what you want to do
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Action Cards -->
+        <div class="quick-grid">
+
+            <!-- Donor Registration -->
+            <a class="quick-card" href="donor.html">
+
+                <div class="qicon">🧑‍⚕️</div>
+
+                <h3>Register a donor</h3>
+
+                <p>
+                    Add donor details to the local donor directory.
+                </p>
+
+                <span class="arrow-link">
+                    Open donor form →
+                </span>
+
+            </a>
+
+
+            <!-- Blood Request -->
+            <a class="quick-card" href="Receiver.html">
+
+                <div class="qicon">📋</div>
+
+                <h3>Request blood</h3>
+
+                <p>
+                    Submit a request and check the demo inventory.
+                </p>
+
+                <span class="arrow-link">
+                    Create request →
+                </span>
+
+            </a>
+
+
+            <!-- Emergency Finder -->
+            <a class="quick-card" href="emergency-finder.html">
+
+                <div class="qicon">🚨</div>
+
+                <h3>Emergency finder</h3>
+
+                <p>
+                    Find potential donors by blood group and location.
+                </p>
+
+                <span class="arrow-link">
+                    Find donors →
+                </span>
+
+            </a>
+
+
+            <!-- Blood Inventory -->
+            <a class="quick-card" href="inventory.html">
+
+                <div class="qicon">📦</div>
+
+                <h3>Blood inventory</h3>
+
+                <p>
+                    Review available demo units for all eight blood groups.
+                </p>
+
+                <span class="arrow-link">
+                    View inventory →
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- Prototype Notice -->
+        <div class="notice">
+
+            Hackathon prototype: LocalStorage keeps records only
+            in this browser and device. It does not connect to
+            hospitals or send real alerts.
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        © 2026 LifeLine Blood Bank · Frontend hackathon prototype ·
+        Demo data is stored in this browser only
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Read data from LocalStorage safely
+        const read = (k, d) => {
+
+            try {
+
+                const v = JSON.parse(
+                    localStorage.getItem(k) || JSON.stringify(d)
+                );
+
+                return Array.isArray(v) ? v : d;
+
+            } catch {
+
+                return d;
+
+            }
+
+        };
+
+
+        // Blood group inventory keys
+        const groups = [
+
+            'Apositive',
+            'Anegative',
+
+            'Bpositive',
+            'Bnegative',
+
+            'ABpositive',
+            'ABnegative',
+
+            'Opositive',
+            'Onegative'
+
+        ];
+
+
+        // Display registered donor count
+        document.getElementById('donorCount').textContent =
+            read('donors', []).length;
+
+
+        // Display emergency request count
+        document.getElementById('emergencyCount').textContent =
+            read('emergencyRequests', []).length;
+
+
+        // Calculate total blood units in demo inventory
+        document.getElementById('unitCount').textContent =
+
+            groups.reduce(
+
+                (sum, key) => {
+
+                    return sum + Math.max(
+                        0,
+                        Number(localStorage.getItem(key) || 0)
+                    );
+
+                },
+
+                0
+
+            );
+
+    </script>
+
+</body>
+</html>

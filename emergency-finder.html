@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Blood Finder | LifeLine Blood Bank</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+        <nav class="nav">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">🩸</span>
+                <span>
+                    LifeLine
+                    <small style="display:block; font:700 9px 'DM Sans'; letter-spacing:1.5px; color:#7a8495">
+                        BLOOD BANK
+                    </small>
+                </span>
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html">Dashboard</a>
+                <a href="donor.html">Donors</a>
+                <a href="Receiver.html">Blood Request</a>
+                <a href="emergency-finder.html">Emergency Finder</a>
+                <a href="inventory.html">Inventory</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    Priority feature · Hackathon edition
+                </div>
+
+                <h1>Find potential blood donors faster.</h1>
+
+                <p>
+                    Search the donor profiles registered in this browser
+                    by exact blood group, city and state.
+                    Submit an emergency request to save it locally.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn light" href="#search">
+                        Start donor search ↓
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-icon">🚨</div>
+
+        </section>
+
+
+        <!-- Statistics Section -->
+        <div class="grid">
+
+            <div class="card stat-card">
+                <div class="stat-icon">👥</div>
+
+                <div>
+                    <div class="stat-label">Registered donors</div>
+                    <div class="stat" id="donorTotal">0</div>
+                </div>
+            </div>
+
+
+            <div class="card stat-card">
+                <div class="stat-icon">🎯</div>
+
+                <div>
+                    <div class="stat-label">Potential matches</div>
+                    <div class="stat" id="matchTotal">—</div>
+                </div>
+            </div>
+
+
+            <div class="card stat-card">
+                <div class="stat-icon">🆘</div>
+
+                <div>
+                    <div class="stat-label">Emergency requests</div>
+                    <div class="stat" id="requestTotal">0</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Smart Donor Matching Section -->
+        <section class="panel" id="search">
+
+            <h2>Smart donor matching</h2>
+
+            <p class="panel-intro">
+                Choose the required blood group and enter the patient's location.
+                Matching uses exact blood group + city + state.
+            </p>
+
+
+            <form id="searchForm" class="form-grid">
+
+                <div class="field">
+                    <label for="blood">Blood group required</label>
+
+                    <select id="blood" required>
+                        <option value="">Choose blood group</option>
+                        <option value="Apositive">A+</option>
+                        <option value="Anegative">A−</option>
+                        <option value="Bpositive">B+</option>
+                        <option value="Bnegative">B−</option>
+                        <option value="ABpositive">AB+</option>
+                        <option value="ABnegative">AB−</option>
+                        <option value="Opositive">O+</option>
+                        <option value="Onegative">O−</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="units">Units needed</label>
+
+                    <input
+                        id="units"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="state">State</label>
+
+                    <input
+                        id="state"
+                        required
+                        placeholder="e.g. Telangana"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="city">City</label>
+
+                    <input
+                        id="city"
+                        required
+                        placeholder="e.g. Hyderabad"
+                    >
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button class="btn">
+                        🔎 Search potential donors
+                    </button>
+
+                    <button class="btn outline" type="reset" id="clear">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div id="matchSummary" aria-live="polite"></div>
+
+
+            <div id="results" class="results">
+
+                <div class="empty" style="grid-column:1/-1">
+                    Complete the search form to see potential donor matches.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Emergency Request Section -->
+        <div class="section-head">
+
+            <div>
+                <h2>Raise an emergency request</h2>
+
+                <p>
+                    Save a request record in this browser
+                </p>
+            </div>
+
+        </div>
+
+
+        <section class="panel">
+
+            <form id="emergencyForm" class="form-grid">
+
+                <div class="field">
+                    <label for="patient">Patient / contact name</label>
+
+                    <input id="patient" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="contact">Contact phone</label>
+
+                    <input
+                        id="contact"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="eBlood">Blood group required</label>
+
+                    <select id="eBlood" required>
+                        <option value="">Choose blood group</option>
+                        <option value="Apositive">A+</option>
+                        <option value="Anegative">A−</option>
+                        <option value="Bpositive">B+</option>
+                        <option value="Bnegative">B−</option>
+                        <option value="ABpositive">AB+</option>
+                        <option value="ABnegative">AB−</option>
+                        <option value="Opositive">O+</option>
+                        <option value="Onegative">O−</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="eUnits">Units required</label>
+
+                    <input
+                        id="eUnits"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="eState">State</label>
+
+                    <input id="eState" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="eCity">City</label>
+
+                    <input id="eCity" required>
+                </div>
+
+
+                <div class="field full">
+                    <label for="hospital">Hospital / location</label>
+
+                    <input id="hospital" required>
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button class="btn">
+                        🚨 Save emergency request
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div class="notice">
+                Prototype limitation: requests are stored only in this browser.
+                No SMS, WhatsApp, hospital alert or live GPS service is connected.
+                Matches are potential donors only; medical staff must verify
+                eligibility and compatibility.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2026 LifeLine Blood Bank · Frontend hackathon prototype ·
+        Demo data is stored in this browser only
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Shortcut for selecting HTML elements
+        const $ = id => document.getElementById(id);
+
+
+        // Read saved data from LocalStorage
+        const read = (key) => {
+
+            try {
+                const data = JSON.parse(
+                    localStorage.getItem(key) || '[]'
+                );
+
+                return Array.isArray(data) ? data : [];
+
+            } catch {
+                return [];
+            }
+
+        };
+
+
+        // Blood group labels
+        const label = {
+            Apositive: 'A+',
+            Anegative: 'A−',
+            Bpositive: 'B+',
+            Bnegative: 'B−',
+            ABpositive: 'AB+',
+            ABnegative: 'AB−',
+            Opositive: 'O+',
+            Onegative: 'O−'
+        };
+
+
+        // Update dashboard statistics
+        function stats() {
+
+            $('donorTotal').textContent =
+                read('donors').length;
+
+            $('requestTotal').textContent =
+                read('emergencyRequests').length;
+
+        }
+
+        stats();
+
+
+        // Smart Donor Matching
+        $('searchForm').addEventListener('submit', e => {
+
+            e.preventDefault();
+
+            const blood = $('blood').value;
+
+            const city = $('city').value
+                .trim()
+                .toLowerCase();
+
+            const state = $('state').value
+                .trim()
+                .toLowerCase();
+
+            const units = Number($('units').value);
+
+            const donors = read('donors');
+
+
+            // Find donors matching blood group and location
+            const matches = donors.filter(d =>
+
+                String(d.blood || '') === blood &&
+
+                String(d.city || '')
+                    .trim()
+                    .toLowerCase() === city &&
+
+                String(d.state || '')
+                    .trim()
+                    .toLowerCase() === state
+
+            );
+
+
+            // Update matching statistics
+            $('matchTotal').textContent = matches.length;
+
+
+            // Display matching summary
+            $('matchSummary').innerHTML = `
+                <div class="notice ${matches.length ? 'success' : 'danger'}">
+
+                    ${matches.length} potential match(es) found for
+                    ${label[blood]} in
+                    ${$('city').value},
+                    ${$('state').value}.
+
+                    Requested units: ${units}.
+
+                    This is not a medical compatibility check.
+
+                </div>
+            `;
+
+
+            // Display donor cards
+            $('results').innerHTML = matches.length
+
+                ? matches.map(d => `
+
+                    <article class="donor-card">
+
+                        <div class="donor-top">
+
+                            <h3>
+                                ${escapeHtml(d.name || 'Registered donor')}
+                            </h3>
+
+                            <span class="pill">
+                                ${label[d.blood] || 'Blood group'}
+                            </span>
+
+                        </div>
+
+
+                        <div class="donor-meta">
+
+                            📍 ${escapeHtml(d.city || '')},
+                            ${escapeHtml(d.state || '')}
+
+                            <br>
+
+                            ☎ ${escapeHtml(d.phone || 'Not provided')}
+
+                            <br>
+
+                            Age:
+                            ${escapeHtml(String(d.age || 'Not provided'))}
+
+                        </div>
+
+
+                        <a
+                            class="btn outline"
+                            href="tel:${encodeURIComponent(d.phone || '')}"
+                        >
+                            Call donor
+                        </a>
+
+                    </article>
+
+                `).join('')
+
+
+                : `
+
+                    <div class="empty" style="grid-column:1/-1">
+
+                        No matching donor profiles found.
+                        Try another location or register a donor.
+
+                    </div>
+
+                `;
+
+        });
+
+
+        // Prevent HTML injection when displaying donor details
+        function escapeHtml(s) {
+
+            return String(s).replace(/[&<>"']/g, c => ({
+
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+
+            }[c]));
+
+        }
+
+
+        // Clear search results
+        $('clear').addEventListener('click', () => {
+
+            setTimeout(() => {
+
+                $('matchTotal').textContent = '—';
+
+                $('matchSummary').innerHTML = '';
+
+                $('results').innerHTML = `
+
+                    <div class="empty" style="grid-column:1/-1">
+
+                        Complete the search form to see potential donor matches.
+
+                    </div>
+
+                `;
+
+            }, 0);
+
+        });
+
+
+        // Save emergency request
+        $('emergencyForm').addEventListener('submit', e => {
+
+            e.preventDefault();
+
+
+            const req = {
+
+                id: 'EMG-' + Date.now(),
+
+                patient: $('patient').value.trim(),
+
+                phone: $('contact').value.trim(),
+
+                blood: $('eBlood').value,
+
+                units: Number($('eUnits').value),
+
+                state: $('eState').value.trim(),
+
+                city: $('eCity').value.trim(),
+
+                hospital: $('hospital').value.trim(),
+
+                createdAt: new Date().toISOString(),
+
+                priority: 'Emergency'
+
+            };
+
+
+            // Retrieve existing emergency requests
+            const list = read('emergencyRequests');
+
+
+            // Add the new request
+            list.push(req);
+
+
+            // Save updated requests
+            localStorage.setItem(
+                'emergencyRequests',
+                JSON.stringify(list)
+            );
+
+
+            alert(
+                'Emergency request saved in this browser. No external alert was sent.'
+            );
+
+
+            $('emergencyForm').reset();
+
+            stats();
+
+        });
+
+    </script>
+
+</body>
+</html>

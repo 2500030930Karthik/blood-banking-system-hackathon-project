@@ -1,0 +1,216 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blood Request | LifeLine Blood Bank</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <nav class="nav">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">🩸</span>
+                <span>
+                    LifeLine
+                    <small style="display:block;font:700 9px 'DM Sans';letter-spacing:1.5px;color:#7a8495">
+                        BLOOD BANK
+                    </small>
+                </span>
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html">Dashboard</a>
+                <a href="donor.html">Donors</a>
+                <a href="Receiver.html">Blood Request</a>
+                <a href="emergency-finder.html">Emergency Finder</a>
+                <a href="inventory.html">Inventory</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Patient support</div>
+                <h1>Request blood</h1>
+                <p>
+                    Submit a blood request and check whether the demo inventory
+                    has the requested number of units.
+                </p>
+            </div>
+
+            <div class="hero-icon">🩸</div>
+        </section>
+
+        <div class="section-head">
+            <div>
+                <h2>Request details</h2>
+                <p>Enter patient and hospital information</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <form id="requestForm" class="form-grid">
+
+                <div class="field">
+                    <label for="patientName">Patient name</label>
+                    <input id="patientName" required>
+                </div>
+
+                <div class="field">
+                    <label for="age">Patient age</label>
+                    <input
+                        id="age"
+                        type="number"
+                        min="0"
+                        max="120"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="blood">Blood group required</label>
+                    <select id="blood" required>
+                        <option value="">Choose blood group</option>
+                        <option value="Apositive">A+</option>
+                        <option value="Anegative">A−</option>
+                        <option value="Bpositive">B+</option>
+                        <option value="Bnegative">B−</option>
+                        <option value="ABpositive">AB+</option>
+                        <option value="ABnegative">AB−</option>
+                        <option value="Opositive">O+</option>
+                        <option value="Onegative">O−</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="units">Units required</label>
+                    <input
+                        id="units"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="hospital">Hospital name</label>
+                    <input id="hospital" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Contact phone</label>
+                    <input
+                        id="phone"
+                        type="tel"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="state">State</label>
+                    <input id="state" required>
+                </div>
+
+                <div class="field">
+                    <label for="city">City</label>
+                    <input id="city" required>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn">Check stock & submit →</button>
+                </div>
+
+            </form>
+
+            <div class="notice">
+                Inventory counts are sample data. Actual blood group compatibility
+                and transfusion decisions must be confirmed by qualified medical
+                professionals.
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2026 LifeLine Blood Bank · Frontend hackathon prototype ·
+        Demo data is stored in this browser only
+    </footer>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        $('requestForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            const blood = $('blood').value;
+            const units = Number($('units').value);
+            const available = Math.max(
+                0,
+                Number(localStorage.getItem(blood) || 0)
+            );
+
+            if (!Number.isInteger(units) || units < 1) {
+                alert('Enter a valid number of units.');
+                return;
+            }
+
+            if (available < units) {
+                alert(
+                    'Insufficient demo stock. Available: ' +
+                    available +
+                    ' units.'
+                );
+                return;
+            }
+
+            const req = {
+                id: 'REQ-' + Date.now(),
+                patientName: $('patientName').value.trim(),
+                age: Number($('age').value),
+                blood,
+                units,
+                hospital: $('hospital').value.trim(),
+                phone: $('phone').value.trim(),
+                state: $('state').value.trim(),
+                city: $('city').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            let list = [];
+
+            try {
+                list = JSON.parse(
+                    localStorage.getItem('requests') || '[]'
+                );
+
+                if (!Array.isArray(list)) {
+                    list = [];
+                }
+            } catch {}
+
+            list.push(req);
+
+            localStorage.setItem(
+                'requests',
+                JSON.stringify(list)
+            );
+
+            localStorage.setItem(
+                blood,
+                String(available - units)
+            );
+
+            alert('Request recorded and demo inventory updated.');
+
+            location.href = 'inventory.html';
+        });
+    </script>
+</body>
+</html>
